@@ -1,39 +1,39 @@
-== Como colocar online (GitHub Pages - grátis) ==
+== Como colar online (GitHub Pages - grátis) ==
 
 1. Crie uma conta em https://github.com (se não tiver)
 
-2. Clique em "New repository"
-   - Nome: para-mila  (ou qualquer nome)
-   - Marque: Public
-   - Clique: Create repository
+2. Clique em "Novo repositório"
+ - Nome: para-mila (ou qualquer nome)
+ - Marca: Pública
+ - Clique: Criar repositório
 
-3. Clique em "uploading an existing file"
-   - Arraste TODOS os arquivos desta pasta (web/) para lá:
-     * index.html
-     * musica.mp3
-     * pasta fotos/ com todas as fotos
+3. Clique em "carregando um arquivo existente"
+ - Arraste TODOS os arquivos desta massa (web/) para lá:
+ * índice.html
+ * musica.mp3
+ * fotos de massas/com todas as fotos
 
-4. Clique em "Commit changes"
+4. Clique em "Confirmar alterações"
 
-5. Vá em Settings > Pages
-   - Source: Deploy from a branch
-   - Branch: main  /  (root)
-   - Clique Save
+5. Vá em Configurações > Páginas
+ - Fonte: Implantar a parte de uma ramificação
+ - Ramo: diretor / (raiz)
+ - Clique Salvar
 
 6. Aguarde ~1 minuto e o link aparece:
-   https://SEU-USUARIO.github.io/para-mila
+ https://SEU-USUARIO.github.io/para-mila
 
 7. Manda esse link pra ela ♥
 
-== Adicionar fotos ==
-Depois de hospedar, edite o index.html e procure a linha:
-  const PHOTOS = [
-    /* "fotos/foto1.jpg", "fotos/foto2.jpg" */
-  ];
+== Fotos adicionais ==
+Depois de hospedar, edite o index.html e adquira uma linha:
+ const FOTOS = [
+ /* "fotos/foto1.jpg", "fotos/foto2.jpg" */
+ ];
 
 Substitua pelos nomes reais das suas fotos, ex:
-  const PHOTOS = [
-    "fotos/foto1.jpg",
-    "fotos/foto2.jpg",
-    "fotos/foto3.jpg"
-  ];
+ const FOTOS = [
+ "fotos/foto1.jpg",
+ "fotos/foto2.jpg",
+ "fotos/foto3.jpg"
+ ];
