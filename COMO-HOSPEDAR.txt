@@ -1,0 +1,39 @@
+== Como colocar online (GitHub Pages - grátis) ==
+
+1. Crie uma conta em https://github.com (se não tiver)
+
+2. Clique em "New repository"
+   - Nome: para-mila  (ou qualquer nome)
+   - Marque: Public
+   - Clique: Create repository
+
+3. Clique em "uploading an existing file"
+   - Arraste TODOS os arquivos desta pasta (web/) para lá:
+     * index.html
+     * musica.mp3
+     * pasta fotos/ com todas as fotos
+
+4. Clique em "Commit changes"
+
+5. Vá em Settings > Pages
+   - Source: Deploy from a branch
+   - Branch: main  /  (root)
+   - Clique Save
+
+6. Aguarde ~1 minuto e o link aparece:
+   https://SEU-USUARIO.github.io/para-mila
+
+7. Manda esse link pra ela ♥
+
+== Adicionar fotos ==
+Depois de hospedar, edite o index.html e procure a linha:
+  const PHOTOS = [
+    /* "fotos/foto1.jpg", "fotos/foto2.jpg" */
+  ];
+
+Substitua pelos nomes reais das suas fotos, ex:
+  const PHOTOS = [
+    "fotos/foto1.jpg",
+    "fotos/foto2.jpg",
+    "fotos/foto3.jpg"
+  ];

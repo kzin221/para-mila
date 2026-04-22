@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para a minha Bruxa 🌙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0b0515;
+      --card:    #120820;
+      --border:  #3b1f6e;
+      --purple:  #7c3aed;
+      --accent:  #c084fc;
+      --pink:    #f472b6;
+      --gold:    #fbbf24;
+      --white:   #f5f0ff;
+      --muted:   #8b7aa8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Partículas ── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      bottom: -30px;
+      font-size: 1.1rem;
+      animation: rise linear infinite;
+      opacity: 0.7;
+      user-select: none;
+    }
+    @keyframes rise {
+      0%   { transform: translateY(0) translateX(0); opacity: 0.8; }
+      100% { transform: translateY(-110vh) translateX(var(--dx)); opacity: 0; }
+    }
+
+    /* ── Wrapper ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px 60px;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding: 48px 16px 20px;
+    }
+    header .moon { font-size: 3rem; display: block; margin-bottom: 10px; }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    header .sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--pink);
+      font-size: 1rem;
+      margin-top: 6px;
+    }
+
+    /* linha gradiente */
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--pink), transparent);
+      margin: 20px 0;
+      border-radius: 2px;
+    }
+
+    /* ── Galeria ── */
+    .gallery-section { margin-bottom: 36px; }
+    .gallery-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .slideshow {
+      position: relative;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card);
+      aspect-ratio: 4/3;
+      max-height: 480px;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .slide.active { opacity: 1; }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+    .slide-placeholder span { font-size: 2.5rem; }
+
+    /* botões nav */
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(123,66,246,0.55);
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      z-index: 2;
+    }
+    .slide-btn:hover { background: var(--purple); }
+    .slide-btn.prev { left: 10px; }
+    .slide-btn.next { right: 10px; }
+
+    /* contador */
+    .slide-counter {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.55);
+      color: white;
+      font-size: 0.78rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+
+    /* dots */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .dot.active { background: var(--accent); transform: scale(1.3); }
+
+    /* ── Poesia ── */
+    .poem-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .poem-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+    }
+
+    .poem-box p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.88rem, 2.2vw, 1.05rem);
+      line-height: 1.85;
+      color: var(--white);
+      white-space: pre-line;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 28px 16px 16px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--pink);
+      font-size: 1rem;
+    }
+
+    /* ── Música ── */
+    .music-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(18,8,32,0.92);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 8px 16px;
+      backdrop-filter: blur(8px);
+    }
+    .music-bar span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    #music-btn {
+      background: var(--purple);
+      border: none;
+      color: white;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    #music-btn:hover { background: var(--accent); }
+
+    /* ── Splash ── */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: opacity 0.8s ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash .s-moon { font-size: 4rem; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+    #splash h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+    }
+    #splash p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--pink);
+    }
+    .s-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid;
+      animation: expand 2.5s ease-out infinite;
+    }
+    .s-ring:nth-child(1) { width:160px;height:160px; border-color: var(--purple); animation-delay: 0s; }
+    .s-ring:nth-child(2) { width:240px;height:240px; border-color: var(--accent);  animation-delay: 0.5s; }
+    .s-ring:nth-child(3) { width:320px;height:320px; border-color: var(--pink);    animation-delay: 1s; }
+    @keyframes expand {
+      0%   { opacity: 0.6; transform: scale(0.8); }
+      100% { opacity: 0;   transform: scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash">
+  <div class="s-ring"></div>
+  <div class="s-ring"></div>
+  <div class="s-ring"></div>
+  <div class="s-moon">🌙</div>
+  <h2>Para a minha Bruxa</h2>
+  <p>✦ Mila ✦</p>
+</div>
+
+<!-- Partículas -->
+<div id="particles"></div>
+
+<!-- Música -->
+<div class="music-bar">
+  <span id="music-label">♪ música</span>
+  <button id="music-btn" title="Play/Pause">▶</button>
+</div>
+
+<div class="wrapper">
+  <header>
+    <span class="moon">🌙</span>
+    <h1>Para a minha Bruxa</h1>
+    <p class="sub">✦ &nbsp; Mila &nbsp; ✦</p>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- Galeria -->
+  <section class="gallery-section">
+    <h2>✦ &nbsp; momentos nossos &nbsp; ✦</h2>
+    <div class="slideshow" id="slideshow">
+      <!-- slides injetados pelo JS -->
+      <button class="slide-btn prev" id="prev-btn">&#10094;</button>
+      <button class="slide-btn next" id="next-btn">&#10095;</button>
+      <div class="slide-counter" id="counter"></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Poesia -->
+  <section class="poem-section">
+    <h2>✦ &nbsp; uma poesia pra você &nbsp; ✦</h2>
+    <div class="poem-box">
+      <p id="poem-text"></p>
+    </div>
+  </section>
+
+  <footer>♥ &nbsp; com amor, para sempre &nbsp; ♥</footer>
+</div>
+
+<audio id="audio" loop>
+  <source src="musica.mp3" type="audio/mpeg" />
+</audio>
+
+<script>
+// ── Poesia ────────────────────────────────────────────────────
+const POESIA = `Mila, minha bruxinha de encanto raro,
+teu nome já soa como um feitiço claro,
+um sussurro leve que o vento carrega,
+um brilho suave que o coração entrega.
+
+Quando teus olhos encontram os meus,
+é como tocar um pedaço dos céus,
+verdes intensos, vivos, profundos,
+capazes de parar todos os mundos.
+
+Eles iluminam meu dia sem pedir,
+fazem a sombra inteira fugir,
+brilham mais forte que o próprio sol,
+me deixam sem chão, sem controle algum.
+
+E quando você olha, sem nem perceber,
+já muda tudo ao meu redor, sem querer,
+é como se o tempo resolvesse parar,
+só pra te ver, só pra te admirar.
+
+Teus cachos vermelhos, soltos ao vento,
+carregam em si um doce tormento,
+são chamas suaves, são pura expressão,
+um fogo tranquilo que aquece o coração.
+
+Cada curva deles conta uma história,
+de força, beleza, encanto e memória,
+e mostram que a paz que eu tanto busquei
+não vive só no mar… mas também em você.
+
+Porque teu jeito acalma, sem esforço algum,
+é abrigo em meio ao caos mais comum,
+é porto seguro em qualquer direção,
+é calmaria dentro do meu coração.
+
+E o teu sorriso… ah, teu sorriso…
+é leve, sincero, bonito e preciso,
+tem algo nele que não sei explicar,
+mas faz meu mundo inteiro girar.
+
+É tão sorridente que chega a assustar,
+me deixa nervoso só de lembrar,
+minhas palavras somem, perco a razão,
+viro silêncio na tua imensidão.
+
+E mesmo sem falar, você já diz tudo,
+num gesto pequeno, num olhar profundo,
+é como magia difícil de entender,
+mas impossível de não querer viver.
+
+Mila, minha bruxinha, dona do meu pensar,
+seu jeito simples me faz acreditar
+que existem encontros escritos no tempo,
+que chegam calmos, mas tomam por dentro.
+
+Você é detalhe que vira infinito,
+é o acaso mais bonito já escrito,
+é a luz que surge sem avisar,
+é o motivo que me faz sonhar.
+
+Se eu pudesse guardar um instante só,
+seria o momento em que estou ao teu redor,
+porque tudo em você me faz bem,
+de um jeito que não encontro em mais ninguém.
+
+Talvez você nem saiba o que causa em mim,
+esse efeito doce, sem começo ou fim,
+mas cada detalhe teu, sem exceção,
+vai se gravando fundo no meu coração.
+
+E se isso for magia, eu não quero quebrar,
+quero viver preso nesse teu olhar,
+porque se amar for um feitiço assim,
+que ele dure para sempre em mim.`;
+
+document.getElementById('poem-text').textContent = POESIA;
+
+// ── Fotos ─────────────────────────────────────────────────────
+// Coloque os nomes das suas fotos aqui (dentro da pasta fotos/)
+const PHOTOS = [
+  /* "fotos/foto1.jpg", "fotos/foto2.jpg" */
+];
+
+const slideshow = document.getElementById('slideshow');
+const dotsEl    = document.getElementById('dots');
+const counter   = document.getElementById('counter');
+let current = 0, timer = null;
+
+function buildSlides() {
+  if (PHOTOS.length === 0) {
+    const ph = document.createElement('div');
+    ph.className = 'slide active';
+    ph.innerHTML = `<div class="slide-placeholder"><span>📷</span><p>Adicione fotos na pasta fotos/</p></div>`;
+    slideshow.insertBefore(ph, slideshow.firstChild);
+    counter.textContent = '';
+    return;
+  }
+
+  // embaralha
+  const shuffled = [...PHOTOS].sort(() => Math.random() - 0.5);
+
+  shuffled.forEach((src, i) => {
+    const s = document.createElement('div');
+    s.className = 'slide' + (i === 0 ? ' active' : '');
+    s.innerHTML = `<img src="${src}" alt="foto ${i+1}" loading="lazy" />`;
+    slideshow.insertBefore(s, slideshow.firstChild);
+
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  updateCounter();
+  startTimer();
+}
+
+function slides() { return slideshow.querySelectorAll('.slide'); }
+function dotsList() { return dotsEl.querySelectorAll('.dot'); }
+
+function goTo(n) {
+  slides()[current].classList.remove('active');
+  dotsList()[current]?.classList.remove('active');
+  current = (n + PHOTOS.length) % PHOTOS.length;
+  slides()[current].classList.add('active');
+  dotsList()[current]?.classList.add('active');
+  updateCounter();
+}
+
+function updateCounter() {
+  if (PHOTOS.length > 0)
+    counter.textContent = `${current + 1} / ${PHOTOS.length}`;
+}
+
+function startTimer() {
+  clearInterval(timer);
+  timer = setInterval(() => goTo(current + 1), 5000);
+}
+
+document.getElementById('prev-btn').addEventListener('click', () => {
+  goTo(current - 1); startTimer();
+});
+document.getElementById('next-btn').addEventListener('click', () => {
+  goTo(current + 1); startTimer();
+});
+
+// swipe no mobile
+let tx = 0;
+slideshow.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+slideshow.addEventListener('touchend',   e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 40) { goTo(current + (dx < 0 ? 1 : -1)); startTimer(); }
+});
+
+buildSlides();
+
+// ── Partículas ────────────────────────────────────────────────
+const SYMS   = ['♥','✦','✧','⋆','✿','❀','·','★'];
+const COLORS = ['#f472b6','#c084fc','#fbbf24','#e879f9','#818cf8','#34d399'];
+const pEl    = document.getElementById('particles');
+
+function spawnParticle() {
+  const el = document.createElement('span');
+  el.className = 'particle';
+  el.textContent = SYMS[Math.floor(Math.random() * SYMS.length)];
+  el.style.left     = Math.random() * 100 + 'vw';
+  el.style.color    = COLORS[Math.floor(Math.random() * COLORS.length)];
+  el.style.fontSize = (10 + Math.random() * 14) + 'px';
+  const dur = 6 + Math.random() * 8;
+  el.style.animationDuration = dur + 's';
+  el.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+  pEl.appendChild(el);
+  setTimeout(() => el.remove(), dur * 1000);
+}
+setInterval(spawnParticle, 400);
+
+// ── Música ────────────────────────────────────────────────────
+const audio   = document.getElementById('audio');
+const btn     = document.getElementById('music-btn');
+const label   = document.getElementById('music-label');
+let playing   = false;
+
+btn.addEventListener('click', () => {
+  if (playing) {
+    audio.pause();
+    btn.textContent = '▶';
+    label.textContent = '♪ música';
+  } else {
+    audio.play().catch(() => {});
+    btn.textContent = '⏸';
+    label.textContent = '♪ tocando';
+  }
+  playing = !playing;
+});
+
+// ── Splash ────────────────────────────────────────────────────
+setTimeout(() => {
+  document.getElementById('splash').classList.add('hide');
+  setTimeout(() => document.getElementById('splash').remove(), 900);
+}, 2400);
+</script>
+</body>
+</html>
