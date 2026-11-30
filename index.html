@@ -1,574 +1,1285 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para a minha Bruxa 🌙</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para a minha Bruxa 🌙</title>
+<meta name="description" content="Para a minha Bruxa ✦ Mila ✦ uma poesia pra você, com amor, para sempre.">
+<meta name="theme-color" content="#0c0a14">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Para a minha Bruxa 🌙">
+<meta property="og:description" content="✦ Mila ✦ uma poesia pra você">
+<meta property="og:url" content="https://kzin221.github.io/para-mila/">
+<meta property="og:image" content="https://kzin221.github.io/para-mila/fotos/web/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lua crescente num céu estrelado com o texto Para a minha Bruxa, Mila">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cmask id='m'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ccircle cx='43' cy='21' r='21' fill='%23000'/%3E%3C/mask%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='27' fill='%23f3dfb4' mask='url(%23m)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Pinyon+Script&display=swap">
+<script>
+  /* com link direto para uma parte (ex.: #poesia) a carta já começa aberta */
+  document.documentElement.className = 'com-js ' + (location.hash.length > 1 ? 'aberta pular' : 'fechada');
+</script>
+<style>
+  :root {
+    --noite: #0c0a14;
+    --luar: #f5ecdc;
+    --luar-2: #d9cdb9;
+    --nevoa: #a89db8;
+    --ouro: #e8c487;
+    --ouro-2: #f8e1b3;
+    --brasa: #ff5f63;
+    --brasa-2: #c4283d;
+    --rosa: #ffb4a8;
+    --verde: #b4d995;
+    --tinta: #2d2338;
+    --serif: "Cormorant Garamond", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --script: "Pinyon Script", "Snell Roundhand", "Segoe Script", cursive;
+    --mao: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+    --suave: cubic-bezier(.2, .7, .2, 1);
+  }
 
-    :root {
-      --bg:      #0b0515;
-      --card:    #120820;
-      --border:  #3b1f6e;
-      --purple:  #7c3aed;
-      --accent:  #c084fc;
-      --pink:    #f472b6;
-      --gold:    #fbbf24;
-      --white:   #f5f0ff;
-      --muted:   #8b7aa8;
-    }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
 
-    html { scroll-behavior: smooth; }
+  html {
+    background: var(--noite);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: #3b2f4d var(--noite);
+  }
+  body {
+    min-height: 100vh;
+    background: var(--noite);
+    color: var(--luar);
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .fechada, .fechada body { overflow: hidden; }
+  img, svg { display: block; }
+  button { font: inherit; color: inherit; }
+  ::selection { background: rgba(255, 95, 99, .35); color: #fff; }
+  :focus-visible { outline: 2px solid var(--ouro); outline-offset: 4px; border-radius: 6px; }
 
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: 'Lato', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+  /* ── Céu ─────────────────────────────────────────────── */
+  .ceu, .faiscas {
+    position: fixed; left: 0; top: 0;
+    width: 100%; height: 100vh; height: 100lvh;
+    pointer-events: none;
+  }
+  .ceu { z-index: 0; }
+  .faiscas { z-index: 60; }
+  .nebulosa {
+    position: fixed; inset: -12vmax; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(46vmax 38vmax at 84% 16%, rgba(176, 38, 74, .30), transparent 70%),
+      radial-gradient(48vmax 40vmax at 12% 88%, rgba(36, 118, 94, .24), transparent 70%),
+      radial-gradient(60vmax 46vmax at 50% 50%, rgba(86, 58, 140, .15), transparent 70%);
+    animation: deriva 46s ease-in-out infinite alternate;
+  }
+  .nebulosa::after {
+    content: ""; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+  @keyframes deriva { to { transform: translate3d(3vmax, -2.5vmax, 0) scale(1.06); } }
 
-    /* ── Partículas ── */
-    #particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .particle {
-      position: absolute;
-      bottom: -30px;
-      font-size: 1.1rem;
-      animation: rise linear infinite;
-      opacity: 0.7;
-      user-select: none;
-    }
-    @keyframes rise {
-      0%   { transform: translateY(0) translateX(0); opacity: 0.8; }
-      100% { transform: translateY(-110vh) translateX(var(--dx)); opacity: 0; }
-    }
+  main { position: relative; z-index: 1; }
 
-    /* ── Wrapper ── */
-    .wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 16px 60px;
-    }
+  /* ── Abertura: a carta fechada ───────────────────────── */
+  .abertura {
+    position: fixed; inset: 0; z-index: 50;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(20px, 4vh, 34px);
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    text-align: center;
+    background: radial-gradient(130% 90% at 50% 45%, rgba(12, 10, 20, .2), rgba(12, 10, 20, .88) 78%);
+    touch-action: none;
+    transition: opacity .8s ease, visibility 0s linear .8s;
+  }
+  .com-js .abertura { display: flex; }
+  .pular .abertura { display: none; }
+  .abertura.sumindo { opacity: 0; visibility: hidden; }
+  .abertura-para {
+    font-style: italic;
+    font-size: clamp(1.7rem, 7vw, 2.6rem);
+    line-height: 1.2;
+    color: var(--luar);
+    text-shadow: 0 0 30px rgba(248, 225, 179, .25);
+    transition: opacity .5s ease, transform .8s var(--suave);
+  }
+  .abertura-dica {
+    font-style: italic; font-size: 1.05rem; letter-spacing: .03em;
+    color: var(--nevoa);
+    animation: pulsar 2.8s ease-in-out infinite;
+    transition: opacity .4s ease;
+  }
+  .so-mouse { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .so-toque { display: none; }
+    .so-mouse { display: inline; }
+  }
+  .abrindo .abertura-para { opacity: 0; transform: translateY(-12px); }
+  .abrindo .abertura-dica { opacity: 0; animation: none; }
 
-    /* ── Header ── */
-    header {
-      text-align: center;
-      padding: 48px 16px 20px;
-    }
-    header .moon { font-size: 3rem; display: block; margin-bottom: 10px; }
-    header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.6rem, 5vw, 2.6rem);
-      color: var(--accent);
-      letter-spacing: 0.02em;
-    }
-    header .sub {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: var(--pink);
-      font-size: 1rem;
-      margin-top: 6px;
-    }
+  .envelope {
+    position: relative; display: block;
+    width: min(80vw, 380px); aspect-ratio: 3 / 2;
+    padding: 0; border: 0; background: none;
+    cursor: pointer;
+    perspective: 1100px;
+    filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .5));
+    -webkit-tap-highlight-color: transparent;
+    animation: flutuar 6s ease-in-out infinite;
+    transition: transform .9s var(--suave);
+  }
+  .envelope:focus-visible { outline-offset: 12px; }
+  .envelope > span { position: absolute; display: block; }
+  .env-fundo { inset: 0; border-radius: 8px; background: linear-gradient(180deg, #d8c6a5, #cbb692); }
+  .env-carta {
+    left: 6%; right: 6%; top: 5%; bottom: 6%; z-index: 2;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #fffaf1, #f2e8d5);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+    transition: transform 1s cubic-bezier(.3, .75, .25, 1) .65s;
+  }
+  .env-carta i {
+    position: absolute; left: 50%; top: 14%;
+    width: 15%; aspect-ratio: 1; translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #f6dfae, #d6a75c);
+    -webkit-mask: radial-gradient(46% 46% at 68% 30%, transparent 98%, #000 100%);
+    mask: radial-gradient(46% 46% at 68% 30%, transparent 98%, #000 100%);
+  }
+  .env-lado { inset: 0; z-index: 3; border-radius: 8px; }
+  .env-lado.e { background: linear-gradient(90deg, #f1e5cd, #e6d7ba); clip-path: polygon(0 0, 52% 54%, 0 100%); }
+  .env-lado.d { background: linear-gradient(270deg, #f1e5cd, #e6d7ba); clip-path: polygon(100% 0, 48% 54%, 100% 100%); }
+  .env-baixo {
+    inset: 0; z-index: 4; border-radius: 8px;
+    background: linear-gradient(0deg, #f7eedc, #ede0c6);
+    clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+  }
+  .env-aba {
+    left: 0; right: 0; top: 0; height: 57%; z-index: 5;
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(180deg, #f4e9d4, #e4d3b4);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: 50% 0;
+    transition: transform .75s cubic-bezier(.55, 0, .35, 1) .15s, z-index 0s linear .5s, filter .75s ease .15s;
+  }
+  .env-nome {
+    left: 0; right: 0; bottom: 4%; z-index: 6;
+    display: flex !important; align-items: center; justify-content: center; gap: .45em;
+    font-family: var(--script); font-size: clamp(1.9rem, 8.6vw, 2.6rem); line-height: 1.2;
+    color: var(--tinta);
+  }
+  .env-nome b { font-family: var(--serif); font-weight: 500; font-size: .36em; color: #b07f39; }
+  .selo {
+    left: 50%; top: 57%; z-index: 7;
+    width: clamp(42px, 12vw, 60px); aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+    background: radial-gradient(circle at 34% 30%, #ff7d79, #d0303f 48%, #8e1427 100%);
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, .35), inset 0 -3px 6px rgba(0, 0, 0, .35), 0 3px 8px rgba(80, 0, 10, .45);
+    transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), opacity .35s ease .12s;
+  }
+  .selo::before {
+    content: ""; position: absolute; inset: -6%; z-index: -1;
+    border-radius: 52% 46% 54% 48% / 46% 54% 48% 52%;
+    background: radial-gradient(circle at 40% 35%, #e0414d, #9b1a2c);
+  }
+  .selo svg { position: absolute; inset: 20%; width: 60%; height: 60%; }
+  .envelope:hover .selo { transform: scale(1.05); }
+  .abrindo .envelope { animation-play-state: paused; }
+  .abrindo .selo { transform: scale(1.35) rotate(-16deg); opacity: 0; }
+  .abrindo .env-aba { transform: rotateX(180deg); z-index: 1; filter: brightness(.84); }
+  .abrindo .env-carta { transform: translateY(-56%); }
+  .sumindo .envelope { transform: translateY(-14px) scale(1.05); }
 
-    /* linha gradiente */
-    .divider {
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), var(--pink), transparent);
-      margin: 20px 0;
-      border-radius: 2px;
-    }
+  @keyframes flutuar { 50% { translate: 0 -9px; } }
+  @keyframes pulsar { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
 
-    /* ── Galeria ── */
-    .gallery-section { margin-bottom: 36px; }
-    .gallery-section h2 {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: var(--accent);
-      font-size: 1rem;
-      text-align: center;
-      margin-bottom: 14px;
-    }
+  /* ── Capa ────────────────────────────────────────────── */
+  .capa {
+    position: relative;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 9vh 18px 17vh;
+    text-align: center;
+    outline: none;
+  }
+  .lua {
+    position: relative;
+    width: clamp(92px, 25vw, 146px); aspect-ratio: 1;
+    margin-bottom: clamp(26px, 5.5vh, 44px);
+  }
+  .lua > span { position: absolute; display: block; }
+  .lua-halo {
+    inset: -90%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(248, 225, 179, .24) 0, rgba(248, 225, 179, .09) 30%, transparent 64%);
+    animation: respirar 7s ease-in-out infinite;
+  }
+  .lua-luz { inset: 0; filter: drop-shadow(0 0 12px rgba(250, 230, 190, .55)) drop-shadow(0 0 36px rgba(250, 230, 190, .22)); }
+  .lua-disco {
+    position: absolute; inset: 0; border-radius: 50%;
+    background:
+      radial-gradient(circle at 28% 62%, rgba(190, 152, 98, .38) 0 6.5%, transparent 7.5%),
+      radial-gradient(circle at 46% 82%, rgba(190, 152, 98, .3) 0 4.5%, transparent 5.5%),
+      radial-gradient(circle at 15% 40%, rgba(190, 152, 98, .26) 0 3.5%, transparent 4.5%),
+      radial-gradient(circle at 32% 30%, #fffaf0 0, #f6e6c6 42%, #ddc08a 100%);
+    -webkit-mask: radial-gradient(45% 45% at 68% 30%, transparent 98%, #000 100%);
+    mask: radial-gradient(45% 45% at 68% 30%, transparent 98%, #000 100%);
+  }
+  @keyframes respirar { 0%, 100% { opacity: .75; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
 
-    .slideshow {
-      position: relative;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--card);
-      aspect-ratio: 4/3;
-      max-height: 480px;
-    }
+  .titulo {
+    font-style: italic; font-weight: 500;
+    font-size: clamp(2.2rem, 8.8vw, 4.9rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .titulo span {
+    display: inline-block;
+    padding: 0 .07em .1em; margin: 0 -.035em;
+    background: linear-gradient(180deg, #fffaf1 20%, #ecd3a6 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .nome {
+    display: flex; align-items: center; justify-content: center; gap: .18em;
+    margin-top: .02em;
+    font-family: var(--script); font-weight: 400;
+    font-size: clamp(4.4rem, 21vw, 9rem);
+    line-height: 1.1;
+  }
+  .nome-brilho { display: block; filter: drop-shadow(0 0 26px rgba(255, 95, 99, .34)); }
+  .nome-texto {
+    display: block;
+    padding: .06em .32em .14em;
+    background: linear-gradient(100deg, #ff8d86 8%, #ffc1a7 52%, #f3d49b 94%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .estrelinha { display: block; font-family: var(--serif); font-size: clamp(.95rem, 3.6vw, 1.4rem); color: var(--ouro); }
 
-    .slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-    }
-    .slide.active { opacity: 1; }
-    .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .slide-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: var(--muted);
-      font-style: italic;
-      font-size: 0.95rem;
-    }
-    .slide-placeholder span { font-size: 2.5rem; }
+  .descer {
+    position: absolute; left: 50%; bottom: calc(4.5vh + env(safe-area-inset-bottom));
+    translate: -50% 0;
+    width: 44px; height: 66px;
+    display: flex; justify-content: center;
+  }
+  .descer span {
+    position: relative; width: 1px; height: 100%; overflow: hidden;
+    background: linear-gradient(transparent, rgba(232, 196, 135, .55));
+  }
+  .descer span::after {
+    content: ""; position: absolute; left: -1.5px; top: -10px;
+    width: 4px; height: 10px; border-radius: 2px;
+    background: var(--ouro-2); box-shadow: 0 0 8px var(--ouro);
+    animation: gota 2.6s ease-in-out infinite;
+  }
+  @keyframes gota {
+    0% { transform: translateY(0); opacity: 0; }
+    25%, 75% { opacity: 1; }
+    100% { transform: translateY(76px); opacity: 0; }
+  }
 
-    /* botões nav */
-    .slide-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(123,66,246,0.55);
-      border: none;
-      color: white;
-      font-size: 1.4rem;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
-      z-index: 2;
-    }
-    .slide-btn:hover { background: var(--purple); }
-    .slide-btn.prev { left: 10px; }
-    .slide-btn.next { right: 10px; }
+  /* entrada da capa (depois que a carta abre) */
+  .com-js .lua, .com-js .titulo span, .com-js .nome-texto, .com-js .estrelinha, .com-js .descer { opacity: 0; }
+  .aberta .lua { animation: nascer 1.9s var(--suave) .1s forwards; }
+  .aberta .titulo span { animation: surgir 1.2s var(--suave) forwards; }
+  .aberta .titulo span:nth-child(1) { animation-delay: .45s; }
+  .aberta .titulo span:nth-child(2) { animation-delay: .57s; }
+  .aberta .titulo span:nth-child(3) { animation-delay: .69s; }
+  .aberta .titulo span:nth-child(4) { animation-delay: .81s; }
+  .aberta .nome-texto {
+    -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 56%);
+    mask-image: linear-gradient(90deg, #000 44%, transparent 56%);
+    -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0;
+    animation: escrever 2.1s cubic-bezier(.55, .1, .35, 1) 1.15s forwards;
+  }
+  .aberta .estrelinha { animation: estrela-entra .9s var(--suave) 2.6s forwards, cintilar 3.4s ease-in-out 3.6s infinite; }
+  .aberta .estrelinha:last-child { animation-delay: 2.75s, 4.1s; }
+  .aberta .descer { animation: surgir 1s var(--suave) 3.2s forwards; }
 
-    /* contador */
-    .slide-counter {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0,0,0,0.55);
-      color: white;
-      font-size: 0.78rem;
-      padding: 3px 12px;
-      border-radius: 20px;
-      z-index: 2;
-    }
+  @keyframes nascer { from { opacity: 0; transform: translateY(36px) scale(.9); } to { opacity: 1; transform: none; } }
+  @keyframes surgir { from { opacity: 0; transform: translateY(.5em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes escrever {
+    from { opacity: 1; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    to { opacity: 1; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+  @keyframes estrela-entra { from { opacity: 0; transform: scale(.2) rotate(-90deg); } to { opacity: 1; transform: none; } }
+  @keyframes cintilar { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
 
-    /* dots */
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 12px;
-    }
-    .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--border);
-      cursor: pointer;
-      transition: background 0.3s, transform 0.3s;
-    }
-    .dot.active { background: var(--accent); transform: scale(1.3); }
+  /* ── Títulos das seções ──────────────────────────────── */
+  .rotulo {
+    display: flex; align-items: center; justify-content: center; gap: .5em;
+    font-style: italic; font-weight: 500;
+    font-size: clamp(1.9rem, 7.4vw, 2.9rem);
+    line-height: 1.15;
+    text-align: center;
+  }
+  .rotulo b { font-style: normal; font-weight: 500; font-size: .4em; color: var(--ouro); }
+  .filete { width: 132px; height: 12px; margin: 16px auto 0; color: var(--ouro); }
 
-    /* ── Poesia ── */
-    .poem-section h2 {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: var(--accent);
-      font-size: 1rem;
-      text-align: center;
-      margin-bottom: 16px;
-    }
+  .com-js .r-sobe { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1.2s var(--suave); }
+  .com-js .r-sobe.visivel { opacity: 1; transform: none; }
 
-    .poem-box {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 28px 24px;
-    }
+  /* ── Momentos nossos ─────────────────────────────────── */
+  .momentos {
+    position: relative;
+    padding: clamp(70px, 13vh, 140px) 14px clamp(60px, 10vh, 110px);
+    overflow-x: clip;
+  }
+  .pilha {
+    --max-w: min(80vw, 500px);
+    --max-h: min(46vh, 430px);
+    --borda: 12px;
+    position: relative;
+    height: calc(var(--max-h) + 150px);
+    max-width: 680px;
+    margin: clamp(26px, 5vh, 46px) auto 0;
+    touch-action: pan-y;
+    -webkit-user-select: none; user-select: none;
+    outline: none;
+  }
+  .pilha:focus-visible { outline: 1px dashed rgba(232, 196, 135, .55); outline-offset: 6px; border-radius: 18px; }
+  .polaroid {
+    --w: min(var(--max-w), calc(var(--max-h) * var(--r)));
+    position: absolute; left: 50%; top: 50%;
+    width: calc(var(--w) + var(--borda) * 2);
+    translate: -50% -50%;
+    padding: var(--borda) var(--borda) 0;
+    border-radius: 3px;
+    background: linear-gradient(172deg, #fcf7ee, #f0e6d4);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 22px 44px -14px rgba(0, 0, 0, .7), 0 50px 90px -40px rgba(0, 0, 0, .6);
+    transition: transform .6s var(--suave), opacity .5s ease, scale .35s var(--suave);
+    will-change: transform;
+    cursor: grab;
+  }
+  .polaroid::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: var(--noite); opacity: var(--sombra, 0);
+    transition: opacity .5s ease; pointer-events: none;
+  }
+  .com-js .pilha:not(.pronta) .polaroid { opacity: 0; }
+  .polaroid.arrastando { cursor: grabbing; transition: none; }
+  .polaroid.balanca { animation: balanca 1.1s ease-in-out .2s; }
+  @media (hover: hover) and (pointer: fine) { .polaroid.topo:hover { scale: 1.015; } }
+  @keyframes balanca { 0%, 100% { rotate: 0deg; } 25% { rotate: -3.5deg; } 55% { rotate: 2.5deg; } 80% { rotate: -1deg; } }
+  .polaroid img {
+    width: 100%; height: auto; aspect-ratio: var(--r);
+    object-fit: cover;
+    background: #d9ccb6;
+    -webkit-user-drag: none;
+  }
+  .polaroid figcaption {
+    padding: 12px 6px 16px;
+    font-family: var(--mao);
+    font-size: clamp(1.08rem, 4vw, 1.24rem);
+    line-height: 1.22;
+    color: var(--tinta);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .sem-js .pilha { height: auto; }
+  .sem-js .polaroid { position: relative; left: auto; top: auto; translate: none; margin: 0 auto 28px; }
 
-    .poem-box p {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(0.88rem, 2.2vw, 1.05rem);
-      line-height: 1.85;
-      color: var(--white);
-      white-space: pre-line;
-    }
+  .pilha-controles { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 16px; }
+  .sem-js .pilha-controles, .sem-js .pilha-dica { display: none; }
+  .seta {
+    width: 50px; height: 50px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 196, 135, .32);
+    background: rgba(255, 255, 255, .025);
+    color: var(--ouro-2);
+    cursor: pointer;
+    transition: background .3s ease, border-color .3s ease, transform .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .seta svg { width: 20px; height: 20px; }
+  .seta:hover { background: rgba(232, 196, 135, .1); border-color: rgba(232, 196, 135, .65); }
+  .seta:active { transform: scale(.93); }
+  .contador { min-width: 5.2ch; text-align: center; font-size: 1.08rem; letter-spacing: .16em; color: var(--nevoa); font-variant-numeric: lining-nums tabular-nums; }
+  .pilha-dica { margin-top: 12px; text-align: center; font-style: italic; font-size: 1.02rem; color: var(--nevoa); }
 
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 28px 16px 16px;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: var(--pink);
-      font-size: 1rem;
-    }
+  /* ── Poesia ──────────────────────────────────────────── */
+  .poesia { position: relative; padding: clamp(60px, 12vh, 120px) 8px clamp(60px, 11vh, 120px); }
+  .pergaminho {
+    position: relative;
+    max-width: 42rem;
+    margin: clamp(26px, 5vh, 46px) auto 0;
+    padding: clamp(46px, 10vw, 80px) clamp(16px, 6vw, 74px) clamp(40px, 8vw, 66px);
+    border: 1px solid rgba(232, 196, 135, .24);
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(25, 18, 37, .9), rgba(15, 11, 24, .93));
+    box-shadow: inset 0 0 0 7px rgba(12, 10, 20, .5), inset 0 0 0 8px rgba(232, 196, 135, .11), 0 40px 90px -40px rgba(0, 0, 0, .9);
+  }
+  .canto { position: absolute; width: clamp(30px, 8vw, 46px); height: auto; color: var(--ouro); opacity: .62; }
+  .canto.c1 { top: 13px; left: 13px; }
+  .canto.c2 { top: 13px; right: 13px; transform: scaleX(-1); }
+  .canto.c3 { bottom: 13px; left: 13px; transform: scaleY(-1); }
+  .canto.c4 { bottom: 13px; right: 13px; transform: scale(-1); }
 
-    /* ── Música ── */
-    .music-bar {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(18,8,32,0.92);
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      padding: 8px 16px;
-      backdrop-filter: blur(8px);
-    }
-    .music-bar span {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    #music-btn {
-      background: var(--purple);
-      border: none;
-      color: white;
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
-    }
-    #music-btn:hover { background: var(--accent); }
+  .poema { font-size: clamp(1.06rem, 4.55vw, 1.45rem); line-height: 1.62; color: var(--luar); }
+  .estrofe { margin-bottom: 1.55em; }
+  .estrofe:last-child { margin-bottom: 0; }
+  .verso { display: block; padding-left: 1em; text-indent: -1em; text-wrap: pretty; }
+  .estrofe:first-child .verso { padding-left: 0; text-indent: 0; }
+  .estrofe:first-child .verso:first-child::first-letter {
+    float: left;
+    margin: .12em .1em 0 -.06em;
+    font-family: var(--script); font-weight: 400;
+    font-size: 3.5em; line-height: .76;
+    color: var(--ouro);
+    text-shadow: 0 0 22px rgba(232, 196, 135, .45);
+  }
+  .tinta-verde { color: var(--verde); text-shadow: 0 0 16px rgba(180, 217, 149, .5); }
+  .tinta-brasa { color: #ff8f88; text-shadow: 0 0 16px rgba(255, 95, 99, .5); }
+  .tinta-rosa { color: var(--rosa); text-shadow: 0 0 14px rgba(255, 180, 168, .4); }
+  .tinta-magia {
+    background: linear-gradient(90deg, #f8e1b3, #fffaf0, #e8c487, #f8e1b3);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: reluz 6s linear infinite;
+  }
+  @keyframes reluz { to { background-position: 300% 0; } }
 
-    /* ── Splash ── */
-    #splash {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      transition: opacity 0.8s ease;
-    }
-    #splash.hide { opacity: 0; pointer-events: none; }
-    #splash .s-moon { font-size: 4rem; animation: pulse 2s ease-in-out infinite; }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50%       { transform: scale(1.12); }
-    }
-    #splash h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: var(--white);
-    }
-    #splash p {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: var(--pink);
-    }
-    .s-ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 2px solid;
-      animation: expand 2.5s ease-out infinite;
-    }
-    .s-ring:nth-child(1) { width:160px;height:160px; border-color: var(--purple); animation-delay: 0s; }
-    .s-ring:nth-child(2) { width:240px;height:240px; border-color: var(--accent);  animation-delay: 0.5s; }
-    .s-ring:nth-child(3) { width:320px;height:320px; border-color: var(--pink);    animation-delay: 1s; }
-    @keyframes expand {
-      0%   { opacity: 0.6; transform: scale(0.8); }
-      100% { opacity: 0;   transform: scale(1.3); }
-    }
-  </style>
+  .com-js .verso { opacity: 0; transform: translateY(12px); filter: blur(5px); transition: opacity .9s ease, transform 1s var(--suave), filter .9s ease; }
+  .com-js .visivel .verso { opacity: 1; transform: none; filter: blur(0); }
+  .visivel .verso:nth-child(2) { transition-delay: .1s; }
+  .visivel .verso:nth-child(3) { transition-delay: .2s; }
+  .visivel .verso:nth-child(4) { transition-delay: .3s; }
+
+  .verso-feitico {
+    width: fit-content;
+    background-image: linear-gradient(100deg, #f3d49b 0 38%, #fff6df 46%, #fff 50%, #fff6df 54%, var(--luar) 62% 100%);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .estrofe-final.visivel .verso-feitico { animation: feitico 2.8s cubic-bezier(.45, .05, .3, 1) 1.1s forwards; }
+  .estrofe-final.visivel .verso-feitico:last-child { animation-delay: 1.6s; }
+  @keyframes feitico { to { background-position: 0 0; filter: drop-shadow(0 0 10px rgba(232, 196, 135, .45)); } }
+
+  .progresso {
+    position: fixed; left: 0; right: 0; top: 0; z-index: 30;
+    height: 2px;
+    transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--brasa), var(--ouro) 55%, var(--verde));
+    box-shadow: 0 0 10px rgba(232, 196, 135, .55);
+    opacity: 0; transition: opacity .5s ease;
+    pointer-events: none;
+  }
+  .progresso.ativo { opacity: .9; }
+
+  /* ── Fim ─────────────────────────────────────────────── */
+  .fim {
+    position: relative; text-align: center;
+    padding: clamp(40px, 8vh, 80px) 20px calc(clamp(80px, 15vh, 150px) + env(safe-area-inset-bottom));
+  }
+  .constelacao { width: min(58vw, 240px); height: auto; margin: 0 auto; overflow: visible; filter: drop-shadow(0 0 6px rgba(248, 225, 179, .55)); }
+  .constelacao .traco { fill: none; stroke: rgba(248, 225, 179, .55); stroke-width: 1; stroke-linejoin: round; stroke-dasharray: 560; stroke-dashoffset: 0; }
+  .constelacao circle { fill: var(--ouro-2); transform-box: fill-box; transform-origin: center; }
+  .com-js .constelacao .traco { stroke-dashoffset: 560; }
+  .com-js .constelacao circle { opacity: 0; }
+  .fim.visivel .traco { stroke-dashoffset: 0; transition: stroke-dashoffset 3.4s cubic-bezier(.5, 0, .3, 1) .3s; }
+  .fim.visivel circle {
+    animation: estrela-entra .7s var(--suave) calc(.3s + var(--i) * .22s) forwards,
+               cintilar 3.6s ease-in-out calc(1.6s + var(--i) * .29s) infinite;
+  }
+  .fim-texto {
+    margin-top: clamp(24px, 4.5vh, 40px);
+    font-style: italic;
+    font-size: clamp(1.6rem, 6.2vw, 2.25rem);
+    line-height: 1.3;
+  }
+  .coracao { display: inline-block; margin: 0 .38em; font-style: normal; font-size: .78em; color: var(--brasa); text-shadow: 0 0 14px rgba(255, 95, 99, .6); animation: bater 1.9s ease-in-out infinite; }
+  @keyframes bater { 0%, 50%, 100% { transform: scale(1); } 12% { transform: scale(1.24); } 24% { transform: scale(.95); } 36% { transform: scale(1.12); } }
+  .voltar {
+    display: inline-block; margin-top: 34px;
+    font-size: 1.02rem; letter-spacing: .05em;
+    color: var(--nevoa); text-decoration: none;
+    border-bottom: 1px solid rgba(168, 157, 184, .35); padding-bottom: 2px;
+  }
+  .voltar:hover { color: var(--ouro-2); border-color: var(--ouro); }
+  .com-js .fim-texto { opacity: 0; transform: translateY(14px); transition: opacity 1.2s ease 2.8s, transform 1.4s var(--suave) 2.8s; }
+  .com-js .voltar { opacity: 0; transition: opacity 1s ease 3.6s, color .3s ease, border-color .3s ease; }
+  .fim.visivel .fim-texto { opacity: 1; transform: none; }
+  .fim.visivel .voltar { opacity: 1; }
+
+  /* ── Música ──────────────────────────────────────────── */
+  .musica {
+    position: fixed; z-index: 40;
+    right: calc(14px + env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 16px 6px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(232, 196, 135, .3);
+    background: rgba(17, 12, 27, .74);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    color: var(--luar-2);
+    font-size: 1rem;
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .7);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .3s ease, transform .2s ease;
+  }
+  .musica:hover { border-color: rgba(232, 196, 135, .65); }
+  .musica:active { transform: scale(.96); }
+  .musica-icone {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #ff8d87, var(--brasa-2));
+    color: #fff;
+  }
+  .musica-icone svg { width: 14px; height: 14px; margin-left: 2px; }
+  .ondas { display: none; align-items: flex-end; gap: 2px; height: 14px; }
+  .ondas i { width: 2px; height: 100%; border-radius: 1px; background: #fff; transform-origin: bottom; animation: onda 1s ease-in-out infinite; }
+  .ondas i:nth-child(2) { animation-delay: -.3s; }
+  .ondas i:nth-child(3) { animation-delay: -.6s; }
+  .tocando .ondas { display: flex; }
+  .tocando .musica-icone svg { display: none; }
+  @keyframes onda { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+  /* ── Movimento reduzido ──────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
+    .nebulosa, .envelope, .lua-halo, .abertura-dica, .coracao, .descer span::after, .tinta-magia, .constelacao circle, .ondas i { animation: none !important; }
+    .com-js .constelacao circle { opacity: 1; }
+    .com-js .verso, .com-js .r-sobe, .com-js .fim-texto, .com-js .voltar { transform: none; filter: none; transition: opacity .4s ease; }
+    .com-js .constelacao .traco { stroke-dashoffset: 0; transition: none; }
+    .aberta .nome-texto { -webkit-mask-image: none; mask-image: none; }
+    .verso-feitico { background-position: 0 0; }
+    .env-aba, .env-carta, .selo, .envelope, .polaroid { transition-duration: .01ms !important; }
+  }
+</style>
 </head>
 <body>
 
-<!-- Splash -->
-<div id="splash">
-  <div class="s-ring"></div>
-  <div class="s-ring"></div>
-  <div class="s-ring"></div>
-  <div class="s-moon">🌙</div>
-  <h2>Para a minha Bruxa</h2>
-  <p>✦ Mila ✦</p>
+<canvas class="ceu" id="ceu" aria-hidden="true"></canvas>
+<div class="nebulosa" aria-hidden="true"></div>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+
+<!-- Abertura: a carta lacrada -->
+<div class="abertura" id="abertura">
+  <p class="abertura-para">Para a minha Bruxa</p>
+  <button class="envelope" id="abrir" type="button" aria-label="Abrir a carta">
+    <span class="env-fundo"></span>
+    <span class="env-carta"><i></i></span>
+    <span class="env-lado e"></span>
+    <span class="env-lado d"></span>
+    <span class="env-baixo"></span>
+    <span class="env-nome" aria-hidden="true"><b>✦</b>Mila<b>✦</b></span>
+    <span class="env-aba"></span>
+    <span class="selo" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <defs><mask id="selo-lua"><rect width="64" height="64" fill="#fff"/><circle cx="40" cy="25" r="16" fill="#000"/></mask></defs>
+        <circle cx="33" cy="33" r="19" fill="#ffb3ab" opacity=".35" mask="url(#selo-lua)"/>
+        <circle cx="32" cy="32" r="19" fill="#6d0b1b" opacity=".55" mask="url(#selo-lua)"/>
+      </svg>
+    </span>
+  </button>
+  <p class="abertura-dica"><span class="so-toque">toque na carta para abrir</span><span class="so-mouse">clique na carta para abrir</span></p>
 </div>
 
-<!-- Partículas -->
-<div id="particles"></div>
-
-<!-- Música -->
-<div class="music-bar">
-  <span id="music-label">♪ música</span>
-  <button id="music-btn" title="Play/Pause">▶</button>
-</div>
-
-<div class="wrapper">
-  <header>
-    <span class="moon">🌙</span>
-    <h1>Para a minha Bruxa</h1>
-    <p class="sub">✦ &nbsp; Mila &nbsp; ✦</p>
+<main>
+  <header class="capa" id="inicio" tabindex="-1">
+    <div class="lua" aria-hidden="true">
+      <span class="lua-halo"></span>
+      <span class="lua-luz"><span class="lua-disco"></span></span>
+    </div>
+    <h1 class="titulo"><span>Para</span> <span>a</span> <span>minha</span> <span>Bruxa</span></h1>
+    <p class="nome">
+      <span class="estrelinha" aria-hidden="true">✦</span>
+      <span class="nome-brilho"><span class="nome-texto">Mila</span></span>
+      <span class="estrelinha" aria-hidden="true">✦</span>
+    </p>
+    <a class="descer" href="#momentos" aria-label="Descer para as fotos"><span></span></a>
   </header>
 
-  <div class="divider"></div>
-
-  <!-- Galeria -->
-  <section class="gallery-section">
-    <h2>✦ &nbsp; momentos nossos &nbsp; ✦</h2>
-    <div class="slideshow" id="slideshow">
-      <!-- slides injetados pelo JS -->
-      <button class="slide-btn prev" id="prev-btn">&#10094;</button>
-      <button class="slide-btn next" id="next-btn">&#10095;</button>
-      <div class="slide-counter" id="counter"></div>
+  <section class="momentos" id="momentos" aria-labelledby="t-momentos">
+    <div class="r-sobe" data-revelar>
+      <h2 class="rotulo" id="t-momentos"><b aria-hidden="true">✦</b>momentos nossos<b aria-hidden="true">✦</b></h2>
+      <svg class="filete" viewBox="0 0 132 12" aria-hidden="true"><path d="M0 6h54M78 6h54" stroke="currentColor" stroke-opacity=".45"/><path d="M66 .5l4.5 5.5-4.5 5.5-4.5-5.5z" fill="currentColor"/><circle cx="57.5" cy="6" r="1.3" fill="currentColor"/><circle cx="74.5" cy="6" r="1.3" fill="currentColor"/></svg>
     </div>
-    <div class="dots" id="dots"></div>
+
+    <div class="pilha" id="pilha" tabindex="0" role="group" aria-roledescription="galeria" aria-label="Fotos. Use as setas do teclado para passar." data-revelar>
+      <figure class="polaroid" style="--r: 1.4994">
+        <picture>
+          <source type="image/webp" srcset="fotos/web/73d86f33-2837-4ab2-9fb5-f3387ec488ba-640.webp 640w, fotos/web/73d86f33-2837-4ab2-9fb5-f3387ec488ba-1200.webp 1200w" sizes="(max-width: 640px) 80vw, 500px">
+          <img src="fotos/73d86f33-2837-4ab2-9fb5-f3387ec488ba.jpg" width="1219" height="813" alt="O olho verde da Mila, bem de perto" loading="lazy" decoding="async" draggable="false">
+        </picture>
+        <figcaption>verdes intensos, vivos, profundos,<br>capazes de parar todos os mundos.</figcaption>
+      </figure>
+      <figure class="polaroid" style="--r: .75">
+        <picture>
+          <source type="image/webp" srcset="fotos/web/IMG_5125-640.webp 640w, fotos/web/IMG_5125-1200.webp 1200w" sizes="(max-width: 640px) 75vw, 330px">
+          <img src="fotos/IMG_5125.jpg" width="2160" height="2880" alt="Mila sorrindo, com os cachos vermelhos" loading="lazy" decoding="async" draggable="false">
+        </picture>
+        <figcaption>E o teu sorriso… ah, teu sorriso…<br>é leve, sincero, bonito e preciso</figcaption>
+      </figure>
+      <figure class="polaroid" style="--r: 1.7786">
+        <picture>
+          <source type="image/webp" srcset="fotos/web/b04638a9-3553-4d96-97b0-d35835bb5c16-640.webp 640w, fotos/web/b04638a9-3553-4d96-97b0-d35835bb5c16-1200.webp 1200w" sizes="(max-width: 640px) 80vw, 500px">
+          <img src="fotos/b04638a9-3553-4d96-97b0-d35835bb5c16.jpg" width="1599" height="899" alt="Mila com os cachos vermelhos caindo no rosto" loading="lazy" decoding="async" draggable="false">
+        </picture>
+        <figcaption>Teus cachos vermelhos, soltos ao vento,<br>carregam em si um doce tormento</figcaption>
+      </figure>
+      <figure class="polaroid" style="--r: .5625">
+        <picture>
+          <source type="image/webp" srcset="fotos/web/9d4a6e61-e8fb-4bc8-ada0-a96490085ad7-640.webp 640w, fotos/web/9d4a6e61-e8fb-4bc8-ada0-a96490085ad7-1200.webp 720w" sizes="(max-width: 640px) 56vw, 250px">
+          <img src="fotos/9d4a6e61-e8fb-4bc8-ada0-a96490085ad7.jpg" width="720" height="1280" alt="Mila deitada, com os cachos vermelhos espalhados" loading="lazy" decoding="async" draggable="false">
+        </picture>
+        <figcaption>Cada curva deles conta uma história,<br>de força, beleza, encanto e memória</figcaption>
+      </figure>
+      <figure class="polaroid" style="--r: 2.4502">
+        <picture>
+          <source type="image/webp" srcset="fotos/web/d364f4a0-c59b-4c91-8dd3-a323b8784a67-640.webp 640w, fotos/web/d364f4a0-c59b-4c91-8dd3-a323b8784a67-1200.webp 1200w" sizes="(max-width: 640px) 80vw, 500px">
+          <img src="fotos/d364f4a0-c59b-4c91-8dd3-a323b8784a67.jpg" width="1600" height="653" alt="Os olhos da Mila, com uma mecha vermelha" loading="lazy" decoding="async" draggable="false">
+        </picture>
+        <figcaption>Quando teus olhos encontram os meus,<br>é como tocar um pedaço dos céus</figcaption>
+      </figure>
+      <figure class="polaroid" style="--r: .75">
+        <picture>
+          <source type="image/webp" srcset="fotos/web/IMG_5119-640.webp 640w, fotos/web/IMG_5119-1200.webp 1200w" sizes="(max-width: 640px) 75vw, 330px">
+          <img src="fotos/IMG_5119.jpg" width="2160" height="2880" alt="Mila de óculos, com a mão no queixo" loading="lazy" decoding="async" draggable="false">
+        </picture>
+        <figcaption>E mesmo sem falar, você já diz tudo,<br>num gesto pequeno, num olhar profundo</figcaption>
+      </figure>
+    </div>
+
+    <div class="pilha-controles">
+      <button class="seta" id="anterior" type="button" aria-label="Foto anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="contador" id="contador" aria-live="polite">1 / 6</span>
+      <button class="seta" id="proxima" type="button" aria-label="Próxima foto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="pilha-dica"><span class="so-toque">toque ou arraste a foto</span><span class="so-mouse">clique ou arraste a foto</span></p>
   </section>
 
-  <div class="divider"></div>
-
-  <!-- Poesia -->
-  <section class="poem-section">
-    <h2>✦ &nbsp; uma poesia pra você &nbsp; ✦</h2>
-    <div class="poem-box">
-      <p id="poem-text"></p>
+  <section class="poesia" id="poesia" aria-labelledby="t-poesia">
+    <div class="r-sobe" data-revelar>
+      <h2 class="rotulo" id="t-poesia"><b aria-hidden="true">✦</b>uma poesia pra você<b aria-hidden="true">✦</b></h2>
+      <svg class="filete" viewBox="0 0 132 12" aria-hidden="true"><path d="M0 6h54M78 6h54" stroke="currentColor" stroke-opacity=".45"/><path d="M66 .5l4.5 5.5-4.5 5.5-4.5-5.5z" fill="currentColor"/><circle cx="57.5" cy="6" r="1.3" fill="currentColor"/><circle cx="74.5" cy="6" r="1.3" fill="currentColor"/></svg>
     </div>
+
+    <article class="pergaminho">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="canto" viewBox="0 0 64 64">
+          <path d="M1.5 47V15C1.5 7.5 7.5 1.5 15 1.5h32" fill="none" stroke="currentColor"/>
+          <path d="M8 36V19c0-6 5-11 11-11h17" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/>
+          <path d="M18 12.5l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="currentColor"/>
+          <circle cx="1.5" cy="51.5" r="1.5" fill="currentColor"/>
+          <circle cx="51.5" cy="1.5" r="1.5" fill="currentColor"/>
+        </symbol>
+      </svg>
+      <svg class="canto c1" viewBox="0 0 64 64" aria-hidden="true"><use href="#canto"/></svg>
+      <svg class="canto c2" viewBox="0 0 64 64" aria-hidden="true"><use href="#canto"/></svg>
+      <svg class="canto c3" viewBox="0 0 64 64" aria-hidden="true"><use href="#canto"/></svg>
+      <svg class="canto c4" viewBox="0 0 64 64" aria-hidden="true"><use href="#canto"/></svg>
+
+      <div class="poema">
+        <p class="estrofe">
+          <span class="verso">Mila, minha bruxinha de encanto raro,</span>
+          <span class="verso">teu nome já soa como um <span class="tinta-magia">feitiço</span> claro,</span>
+          <span class="verso">um sussurro leve que o vento carrega,</span>
+          <span class="verso">um brilho suave que o coração entrega.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">Quando teus olhos encontram os meus,</span>
+          <span class="verso">é como tocar um pedaço dos céus,</span>
+          <span class="verso"><span class="tinta-verde">verdes</span> intensos, vivos, profundos,</span>
+          <span class="verso">capazes de parar todos os mundos.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">Eles iluminam meu dia sem pedir,</span>
+          <span class="verso">fazem a sombra inteira fugir,</span>
+          <span class="verso">brilham mais forte que o próprio sol,</span>
+          <span class="verso">me deixam sem chão, sem controle algum.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">E quando você olha, sem nem perceber,</span>
+          <span class="verso">já muda tudo ao meu redor, sem querer,</span>
+          <span class="verso">é como se o tempo resolvesse parar,</span>
+          <span class="verso">só pra te ver, só pra te admirar.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">Teus <span class="tinta-brasa">cachos vermelhos</span>, soltos ao vento,</span>
+          <span class="verso">carregam em si um doce tormento,</span>
+          <span class="verso">são chamas suaves, são pura expressão,</span>
+          <span class="verso">um fogo tranquilo que aquece o coração.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">Cada curva deles conta uma história,</span>
+          <span class="verso">de força, beleza, encanto e memória,</span>
+          <span class="verso">e mostram que a paz que eu tanto busquei</span>
+          <span class="verso">não vive só no mar… mas também em você.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">Porque teu jeito acalma, sem esforço algum,</span>
+          <span class="verso">é abrigo em meio ao caos mais comum,</span>
+          <span class="verso">é porto seguro em qualquer direção,</span>
+          <span class="verso">é calmaria dentro do meu coração.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">E o teu <span class="tinta-rosa">sorriso</span>… ah, teu sorriso…</span>
+          <span class="verso">é leve, sincero, bonito e preciso,</span>
+          <span class="verso">tem algo nele que não sei explicar,</span>
+          <span class="verso">mas faz meu mundo inteiro girar.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">É tão sorridente que chega a assustar,</span>
+          <span class="verso">me deixa nervoso só de lembrar,</span>
+          <span class="verso">minhas palavras somem, perco a razão,</span>
+          <span class="verso">viro silêncio na tua imensidão.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">E mesmo sem falar, você já diz tudo,</span>
+          <span class="verso">num gesto pequeno, num olhar profundo,</span>
+          <span class="verso">é como <span class="tinta-magia">magia</span> difícil de entender,</span>
+          <span class="verso">mas impossível de não querer viver.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">Mila, minha bruxinha, dona do meu pensar,</span>
+          <span class="verso">seu jeito simples me faz acreditar</span>
+          <span class="verso">que existem encontros escritos no tempo,</span>
+          <span class="verso">que chegam calmos, mas tomam por dentro.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">Você é detalhe que vira infinito,</span>
+          <span class="verso">é o acaso mais bonito já escrito,</span>
+          <span class="verso">é a luz que surge sem avisar,</span>
+          <span class="verso">é o motivo que me faz sonhar.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">Se eu pudesse guardar um instante só,</span>
+          <span class="verso">seria o momento em que estou ao teu redor,</span>
+          <span class="verso">porque tudo em você me faz bem,</span>
+          <span class="verso">de um jeito que não encontro em mais ninguém.</span>
+        </p>
+        <p class="estrofe">
+          <span class="verso">Talvez você nem saiba o que causa em mim,</span>
+          <span class="verso">esse efeito doce, sem começo ou fim,</span>
+          <span class="verso">mas cada detalhe teu, sem exceção,</span>
+          <span class="verso">vai se gravando fundo no meu coração.</span>
+        </p>
+        <p class="estrofe estrofe-final">
+          <span class="verso">E se isso for magia, eu não quero quebrar,</span>
+          <span class="verso">quero viver preso nesse teu olhar,</span>
+          <span class="verso verso-feitico">porque se amar for um feitiço assim,</span>
+          <span class="verso verso-feitico">que ele dure para sempre em mim.</span>
+        </p>
+      </div>
+    </article>
   </section>
 
-  <footer>♥ &nbsp; com amor, para sempre &nbsp; ♥</footer>
-</div>
+  <footer class="fim" id="fim" data-revelar>
+    <svg class="constelacao" viewBox="0 10 200 180" aria-hidden="true">
+      <path class="traco" d="M100 57 L122.4 24.2 L158.4 24.1 L186.1 51.8 L177 90 L152.4 117.2 L121.3 144.2 L100 175.8 L78.7 144.2 L47.6 117.1 L22.9 89.9 L13.9 51.7 L41.7 24 L77.6 24.2 Z"/>
+      <circle cx="100" cy="57" r="3" style="--i:0"/>
+      <circle cx="122.4" cy="24.2" r="2" style="--i:1"/>
+      <circle cx="158.4" cy="24.1" r="2.8" style="--i:2"/>
+      <circle cx="186.1" cy="51.8" r="2.2" style="--i:3"/>
+      <circle cx="177" cy="90" r="1.8" style="--i:4"/>
+      <circle cx="152.4" cy="117.2" r="2.4" style="--i:5"/>
+      <circle cx="121.3" cy="144.2" r="1.8" style="--i:6"/>
+      <circle cx="100" cy="175.8" r="3.2" style="--i:7"/>
+      <circle cx="78.7" cy="144.2" r="1.8" style="--i:8"/>
+      <circle cx="47.6" cy="117.1" r="2.4" style="--i:9"/>
+      <circle cx="22.9" cy="89.9" r="1.8" style="--i:10"/>
+      <circle cx="13.9" cy="51.7" r="2.2" style="--i:11"/>
+      <circle cx="41.7" cy="24" r="2.8" style="--i:12"/>
+      <circle cx="77.6" cy="24.2" r="2" style="--i:13"/>
+    </svg>
+    <p class="fim-texto"><span class="coracao" aria-hidden="true">♥&#xFE0E;</span>com amor, para sempre<span class="coracao" aria-hidden="true">♥&#xFE0E;</span></p>
+    <a class="voltar" href="#inicio">↑ voltar ao início</a>
+  </footer>
+</main>
 
-<audio id="audio" loop>
-  <source src="musica.mp3" type="audio/mpeg" />
-</audio>
+<button class="musica" id="musica" type="button" title="Play/Pause" aria-pressed="false" hidden>
+  <span class="musica-icone">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+    <span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span>
+  </span>
+  <span id="musica-texto">♪ música</span>
+</button>
+<audio id="audio" loop preload="none"></audio>
+
+<canvas class="faiscas" id="faiscas" aria-hidden="true"></canvas>
 
 <script>
-// ── Poesia ────────────────────────────────────────────────────
-const POESIA = `Mila, minha bruxinha de encanto raro,
-teu nome já soa como um feitiço claro,
-um sussurro leve que o vento carrega,
-um brilho suave que o coração entrega.
+(() => {
+  'use strict';
 
-Quando teus olhos encontram os meus,
-é como tocar um pedaço dos céus,
-verdes intensos, vivos, profundos,
-capazes de parar todos os mundos.
+  /* ─────────────────────────────────────────────────────────────
+     MÚSICA
+     O arquivo da música ainda não está no site. Quando tiver,
+     coloque o arquivo na mesma pasta deste index.html e escreva
+     o nome dele aqui, por exemplo:  const MUSICA = 'musica.mp3';
+     ───────────────────────────────────────────────────────────── */
+  const MUSICA = '';
 
-Eles iluminam meu dia sem pedir,
-fazem a sombra inteira fugir,
-brilham mais forte que o próprio sol,
-me deixam sem chão, sem controle algum.
+  const doc = document.documentElement;
+  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const escolher = (lista) => lista[Math.floor(Math.random() * lista.length)];
 
-E quando você olha, sem nem perceber,
-já muda tudo ao meu redor, sem querer,
-é como se o tempo resolvesse parar,
-só pra te ver, só pra te admirar.
+  /* ── Brilhos (imagens pequenas reaproveitadas no céu e nas faíscas) ── */
+  const SPRITES = {};
+  function brilho(rgb) {
+    if (SPRITES[rgb]) return SPRITES[rgb];
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const g = c.getContext('2d');
+    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, `rgba(${rgb},1)`);
+    gr.addColorStop(.22, `rgba(${rgb},.42)`);
+    gr.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 64, 64);
+    return (SPRITES[rgb] = c);
+  }
+  const TONS = ['255,248,236', '255,236,206', '255,214,220', '226,244,228'];
+  const CORES = ['255,120,118', '255,182,170', '248,218,160', '182,222,152'];
+  const CORACAO = new Path2D('M0 -.3C-.4 -.9 -1.2 -.6 -1 .1C-.85 .6 -.3 .9 0 1.2C.3 .9 .85 .6 1 .1C1.2 -.6 .4 -.9 0 -.3Z');
 
-Teus cachos vermelhos, soltos ao vento,
-carregam em si um doce tormento,
-são chamas suaves, são pura expressão,
-um fogo tranquilo que aquece o coração.
+  /* ── Céu estrelado ── */
+  const ceu = $('#ceu');
+  const ctx = ceu.getContext('2d');
+  const fx = $('#faiscas');
+  const fctx = fx.getContext('2d');
+  let W = 0, H = 0, DPR = 1, area = 0;
+  let estrelas = [], motas = [], cadente = null, proxCadente = 4;
 
-Cada curva deles conta uma história,
-de força, beleza, encanto e memória,
-e mostram que a paz que eu tanto busquei
-não vive só no mar… mas também em você.
-
-Porque teu jeito acalma, sem esforço algum,
-é abrigo em meio ao caos mais comum,
-é porto seguro em qualquer direção,
-é calmaria dentro do meu coração.
-
-E o teu sorriso… ah, teu sorriso…
-é leve, sincero, bonito e preciso,
-tem algo nele que não sei explicar,
-mas faz meu mundo inteiro girar.
-
-É tão sorridente que chega a assustar,
-me deixa nervoso só de lembrar,
-minhas palavras somem, perco a razão,
-viro silêncio na tua imensidão.
-
-E mesmo sem falar, você já diz tudo,
-num gesto pequeno, num olhar profundo,
-é como magia difícil de entender,
-mas impossível de não querer viver.
-
-Mila, minha bruxinha, dona do meu pensar,
-seu jeito simples me faz acreditar
-que existem encontros escritos no tempo,
-que chegam calmos, mas tomam por dentro.
-
-Você é detalhe que vira infinito,
-é o acaso mais bonito já escrito,
-é a luz que surge sem avisar,
-é o motivo que me faz sonhar.
-
-Se eu pudesse guardar um instante só,
-seria o momento em que estou ao teu redor,
-porque tudo em você me faz bem,
-de um jeito que não encontro em mais ninguém.
-
-Talvez você nem saiba o que causa em mim,
-esse efeito doce, sem começo ou fim,
-mas cada detalhe teu, sem exceção,
-vai se gravando fundo no meu coração.
-
-E se isso for magia, eu não quero quebrar,
-quero viver preso nesse teu olhar,
-porque se amar for um feitiço assim,
-que ele dure para sempre em mim.`;
-
-document.getElementById('poem-text').textContent = POESIA;
-
-// ── Fotos ─────────────────────────────────────────────────────
-// Coloque os nomes das suas fotos aqui (dentro da pasta fotos/)
-const PHOTOS = [
-  "fotos/73d86f33-2837-4ab2-9fb5-f3387ec488ba.jpg",
-  "fotos/9d4a6e61-e8fb-4bc8-ada0-a96490085ad7.jpg",
-  "fotos/b04638a9-3553-4d96-97b0-d35835bb5c16.jpg",
-  "fotos/d364f4a0-c59b-4c91-8dd3-a323b8784a67.jpg",
-  "fotos/IMG_5119.jpg",
-  "fotos/IMG_5125.jpg"
-];
-
-const slideshow = document.getElementById('slideshow');
-const dotsEl    = document.getElementById('dots');
-const counter   = document.getElementById('counter');
-let current = 0, timer = null;
-
-function buildSlides() {
-  if (PHOTOS.length === 0) {
-    const ph = document.createElement('div');
-    ph.className = 'slide active';
-    ph.innerHTML = `<div class="slide-placeholder"><span>📷</span><p>Adicione fotos na pasta fotos/</p></div>`;
-    slideshow.insertBefore(ph, slideshow.firstChild);
-    counter.textContent = '';
-    return;
+  function criarCeu() {
+    const n = Math.round(Math.min(280, Math.max(110, (W * H) / 5200)));
+    estrelas = Array.from({ length: n }, () => {
+      const r = Math.random() < .86 ? rand(.35, 1.05) : rand(1.1, 1.9);
+      return {
+        fx: Math.random(), fy: Math.random(), r,
+        a: rand(.35, .95), v: rand(.5, 2), f: rand(0, 6.28),
+        tom: Math.random() < .75 ? TONS[0] : escolher(TONS),
+        prof: .012 + r * .02,
+      };
+    });
+    motas = Array.from({ length: W < 640 ? 9 : 15 }, () => novaMota(true));
+  }
+  function novaMota(espalhar) {
+    const coracao = Math.random() < .25;
+    return {
+      x: rand(0, W), y: espalhar ? rand(0, H) : H + rand(10, 80),
+      vy: rand(9, 20), amp: rand(6, 22), fr: rand(.15, .45), f: rand(0, 6.28),
+      r: coracao ? rand(3.2, 5) : rand(1, 2.2), a: rand(.25, .55),
+      cor: escolher(CORES), coracao,
+    };
+  }
+  function medir() {
+    const w = ceu.clientWidth, h = ceu.clientHeight;
+    if (!w || !h) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = w; H = h;
+    for (const [c, g] of [[ceu, ctx], [fx, fctx]]) {
+      c.width = Math.round(W * DPR);
+      c.height = Math.round(H * DPR);
+      g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    if (!estrelas.length || Math.abs(W * H - area) / area > .35) {
+      area = W * H;
+      criarCeu();
+    }
+    if (calmo) desenharCeu(0, 0);
   }
 
-  // embaralha
-  const shuffled = [...PHOTOS].sort(() => Math.random() - 0.5);
+  function desenharCeu(t, dt) {
+    ctx.clearRect(0, 0, W, H);
+    const sy = calmo ? 0 : window.scrollY;
+    for (const s of estrelas) {
+      let y = (s.fy * H - sy * s.prof) % H;
+      if (y < 0) y += H;
+      const x = s.fx * W;
+      ctx.globalAlpha = calmo ? s.a * .85 : s.a * (.62 + .38 * Math.sin(t * s.v + s.f));
+      if (s.r > 1.05) {
+        const g = s.r * 7;
+        ctx.drawImage(brilho(s.tom), x - g, y - g, g * 2, g * 2);
+      }
+      ctx.fillStyle = `rgb(${s.tom})`;
+      ctx.beginPath();
+      ctx.arc(x, y, s.r, 0, 6.2832);
+      ctx.fill();
+    }
+    if (calmo) { ctx.globalAlpha = 1; return; }
 
-  shuffled.forEach((src, i) => {
-    const s = document.createElement('div');
-    s.className = 'slide' + (i === 0 ? ' active' : '');
-    s.innerHTML = `<img src="${src}" alt="foto ${i+1}" loading="lazy" />`;
-    slideshow.insertBefore(s, slideshow.firstChild);
+    /* luzinhas e coraçõezinhos subindo devagar */
+    for (const m of motas) {
+      m.y -= m.vy * dt;
+      if (m.y < -30) Object.assign(m, novaMota(false));
+      const x = m.x + Math.sin(t * m.fr * 2 + m.f) * m.amp;
+      const sumir = Math.max(0, Math.min(1, (H - m.y) / 140, (m.y + 30) / 220));
+      ctx.globalAlpha = m.a * sumir;
+      const g = m.r * (m.coracao ? 3.2 : 6);
+      ctx.drawImage(brilho(m.cor), x - g, m.y - g, g * 2, g * 2);
+      if (m.coracao) {
+        ctx.save();
+        ctx.translate(x, m.y);
+        ctx.scale(m.r, m.r);
+        ctx.fillStyle = `rgb(${m.cor})`;
+        ctx.fill(CORACAO);
+        ctx.restore();
+      }
+    }
 
-    const d = document.createElement('div');
-    d.className = 'dot' + (i === 0 ? ' active' : '');
-    d.addEventListener('click', () => goTo(i));
-    dotsEl.appendChild(d);
+    /* estrela cadente de vez em quando */
+    if (!cadente && t > proxCadente) {
+      const dir = Math.random() < .5 ? -1 : 1;
+      cadente = { x: rand(W * .2, W * .8), y: rand(H * .03, H * .3), vx: dir * rand(520, 760), vy: rand(190, 290), vida: 0, dur: rand(.8, 1.2) };
+      proxCadente = t + rand(7, 15);
+    }
+    if (cadente) {
+      const c = cadente;
+      c.vida += dt; c.x += c.vx * dt; c.y += c.vy * dt;
+      const p = c.vida / c.dur;
+      if (p >= 1) cadente = null;
+      else {
+        const tx = c.x - c.vx * .16, ty = c.y - c.vy * .16;
+        const gr = ctx.createLinearGradient(c.x, c.y, tx, ty);
+        gr.addColorStop(0, `rgba(255,246,228,${Math.sin(p * Math.PI)})`);
+        gr.addColorStop(1, 'rgba(255,246,228,0)');
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = gr;
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(c.x, c.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  let ultimo = 0;
+  function quadro(agora) {
+    requestAnimationFrame(quadro);
+    if (agora - ultimo < 12) return; /* telas de 120 Hz: desenha a 60 */
+    const dt = ultimo ? Math.min((agora - ultimo) / 1000, .05) : 0;
+    ultimo = agora;
+    desenharCeu(agora / 1000, dt);
+  }
+
+  medir();
+  if (!calmo) requestAnimationFrame(quadro);
+  let pedidoMedir = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(pedidoMedir);
+    pedidoMedir = requestAnimationFrame(medir);
   });
 
-  updateCounter();
-  startTimer();
-}
+  /* ── Faíscas mágicas (ao tocar na tela) ── */
+  const CORES_FX = ['248,218,160', '255,246,228', '255,150,140', '182,222,152', '255,196,186'];
+  let faiscas = [], rafFx = 0, ultimoFx = 0;
 
-function slides() { return slideshow.querySelectorAll('.slide'); }
-function dotsList() { return dotsEl.querySelectorAll('.dot'); }
-
-function goTo(n) {
-  slides()[current].classList.remove('active');
-  dotsList()[current]?.classList.remove('active');
-  current = (n + PHOTOS.length) % PHOTOS.length;
-  slides()[current].classList.add('active');
-  dotsList()[current]?.classList.add('active');
-  updateCounter();
-}
-
-function updateCounter() {
-  if (PHOTOS.length > 0)
-    counter.textContent = `${current + 1} / ${PHOTOS.length}`;
-}
-
-function startTimer() {
-  clearInterval(timer);
-  timer = setInterval(() => goTo(current + 1), 5000);
-}
-
-document.getElementById('prev-btn').addEventListener('click', () => {
-  goTo(current - 1); startTimer();
-});
-document.getElementById('next-btn').addEventListener('click', () => {
-  goTo(current + 1); startTimer();
-});
-
-// swipe no mobile
-let tx = 0;
-slideshow.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
-slideshow.addEventListener('touchend',   e => {
-  const dx = e.changedTouches[0].clientX - tx;
-  if (Math.abs(dx) > 40) { goTo(current + (dx < 0 ? 1 : -1)); startTimer(); }
-});
-
-buildSlides();
-
-// ── Partículas ────────────────────────────────────────────────
-const SYMS   = ['♥','✦','✧','⋆','✿','❀','·','★'];
-const COLORS = ['#f472b6','#c084fc','#fbbf24','#e879f9','#818cf8','#34d399'];
-const pEl    = document.getElementById('particles');
-
-function spawnParticle() {
-  const el = document.createElement('span');
-  el.className = 'particle';
-  el.textContent = SYMS[Math.floor(Math.random() * SYMS.length)];
-  el.style.left     = Math.random() * 100 + 'vw';
-  el.style.color    = COLORS[Math.floor(Math.random() * COLORS.length)];
-  el.style.fontSize = (10 + Math.random() * 14) + 'px';
-  const dur = 6 + Math.random() * 8;
-  el.style.animationDuration = dur + 's';
-  el.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
-  pEl.appendChild(el);
-  setTimeout(() => el.remove(), dur * 1000);
-}
-setInterval(spawnParticle, 400);
-
-// ── Música ────────────────────────────────────────────────────
-const audio   = document.getElementById('audio');
-const btn     = document.getElementById('music-btn');
-const label   = document.getElementById('music-label');
-let playing   = false;
-
-btn.addEventListener('click', () => {
-  if (playing) {
-    audio.pause();
-    btn.textContent = '▶';
-    label.textContent = '♪ música';
-  } else {
-    audio.play().catch(() => {});
-    btn.textContent = '⏸';
-    label.textContent = '♪ tocando';
+  function estrela4(c, r) {
+    c.beginPath();
+    c.moveTo(0, -r);
+    c.quadraticCurveTo(0, 0, r, 0);
+    c.quadraticCurveTo(0, 0, 0, r);
+    c.quadraticCurveTo(0, 0, -r, 0);
+    c.quadraticCurveTo(0, 0, 0, -r);
+    c.fill();
   }
-  playing = !playing;
-});
+  function explodir(x, y, n, forca) {
+    if (calmo) return;
+    for (let i = 0; i < n; i++) {
+      const ang = rand(0, 6.2832), vel = rand(50, 190) * forca;
+      faiscas.push({
+        x, y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel - 30 * forca,
+        vida: 0, dur: rand(.5, 1.05), r: rand(1.4, 3.2) * Math.sqrt(forca),
+        giro: rand(0, 3.14), vg: rand(-4, 4), cor: escolher(CORES_FX),
+      });
+    }
+    if (!rafFx) {
+      ultimoFx = performance.now();
+      rafFx = requestAnimationFrame(passoFx);
+    }
+  }
+  function passoFx(agora) {
+    const dt = Math.min(Math.max(agora - ultimoFx, 0) / 1000, .05);
+    ultimoFx = agora;
+    fctx.clearRect(0, 0, W, H);
+    faiscas = faiscas.filter((p) => (p.vida += dt) < p.dur);
+    for (const p of faiscas) {
+      p.vx *= .985;
+      p.vy = p.vy * .985 + 120 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.giro += p.vg * dt;
+      const k = 1 - p.vida / p.dur;
+      fctx.globalAlpha = k;
+      const g = p.r * 5;
+      fctx.drawImage(brilho(p.cor), p.x - g, p.y - g, g * 2, g * 2);
+      fctx.save();
+      fctx.translate(p.x, p.y);
+      fctx.rotate(p.giro);
+      fctx.fillStyle = `rgb(${p.cor})`;
+      estrela4(fctx, p.r * (1.5 + k));
+      fctx.restore();
+    }
+    fctx.globalAlpha = 1;
+    rafFx = faiscas.length ? requestAnimationFrame(passoFx) : 0;
+  }
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    explodir(e.clientX, e.clientY, 9, .75);
+  }, { passive: true });
 
-// ── Splash ────────────────────────────────────────────────────
-setTimeout(() => {
-  document.getElementById('splash').classList.add('hide');
-  setTimeout(() => document.getElementById('splash').remove(), 900);
-}, 2400);
+  /* ── Música ── */
+  const btnMusica = $('#musica');
+  const audio = $('#audio');
+  const textoMusica = $('#musica-texto');
+  function estadoMusica(tocando) {
+    btnMusica.classList.toggle('tocando', tocando);
+    btnMusica.setAttribute('aria-pressed', String(tocando));
+    textoMusica.textContent = tocando ? '♪ tocando' : '♪ música';
+  }
+  function tocarMusica() {
+    if (!MUSICA) return;
+    audio.play().catch(() => estadoMusica(false));
+  }
+  if (MUSICA) {
+    audio.src = MUSICA;
+    btnMusica.hidden = false;
+    btnMusica.addEventListener('click', () => (audio.paused ? tocarMusica() : audio.pause()));
+    audio.addEventListener('play', () => estadoMusica(true));
+    audio.addEventListener('pause', () => estadoMusica(false));
+    audio.addEventListener('error', () => { btnMusica.hidden = true; });
+  }
+
+  /* ── Abertura da carta ── */
+  const abertura = $('#abertura');
+  const main = $('main');
+  const capa = $('#inicio');
+
+  function liberar() {
+    abertura.remove();
+    doc.classList.remove('fechada');
+    main.inert = false;
+    capa.focus({ preventScroll: true });
+  }
+  function abrir() {
+    if (!abertura.isConnected || abertura.classList.contains('abrindo')) return;
+    tocarMusica();
+    abertura.classList.add('abrindo');
+    if (calmo) {
+      doc.classList.add('aberta');
+      abertura.classList.add('sumindo');
+      setTimeout(liberar, 450);
+      return;
+    }
+    const s = $('.selo').getBoundingClientRect();
+    explodir(s.left + s.width / 2, s.top + s.height / 2, 28, 1.35);
+    setTimeout(() => doc.classList.add('aberta'), 1250);
+    setTimeout(() => abertura.classList.add('sumindo'), 1400);
+    setTimeout(liberar, 2250);
+  }
+  if (doc.classList.contains('pular')) {
+    abertura.remove();
+  } else {
+    main.inert = true;
+    $('#abrir').addEventListener('click', abrir);
+  }
+
+  /* ── Coisas que aparecem ao rolar a página ── */
+  const pilha = $('#pilha');
+  const estrofeFinal = $('.estrofe-final');
+  function aoRevelar(el) {
+    if (el === pilha) distribuir();
+    if (el === estrofeFinal && !calmo) {
+      setTimeout(() => {
+        const r = $('.verso-feitico:last-child').getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) explodir(r.left + r.width / 2, r.top + r.height / 2, 34, 1.5);
+      }, 3600);
+    }
+  }
+  $$('.estrofe').forEach((el) => el.setAttribute('data-revelar', ''));
+  const alvos = $$('[data-revelar]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entradas) => {
+      for (const en of entradas) {
+        if (!en.isIntersecting) continue;
+        en.target.classList.add('visivel');
+        io.unobserve(en.target);
+        aoRevelar(en.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .15 });
+    alvos.forEach((el) => io.observe(el));
+  } else {
+    alvos.forEach((el) => { el.classList.add('visivel'); aoRevelar(el); });
+  }
+
+  /* ── Pilha de fotos ── */
+  const cartas = $$('.polaroid', pilha);
+  const N = cartas.length;
+  const contador = $('#contador');
+  const GIRO = [-3, 2.6, -1.8, 3.4, -2.4, 1.6];
+  const LUGAR = [
+    { x: 0, y: 0, g: 0, s: 1 },
+    { x: 12, y: 8, g: 3, s: .97 },
+    { x: -12, y: 14, g: -4, s: .94 },
+    { x: 7, y: 20, g: 5, s: .91 },
+  ];
+  let ordem = cartas.map((_, i) => i);
+  let ocupado = false, distribuida = false, arrasto = null;
+
+  function colocar(c, p) {
+    const el = cartas[c];
+    const l = LUGAR[Math.min(p, LUGAR.length - 1)];
+    el.style.zIndex = String(N - p);
+    el.style.transform = `translate(${l.x}px, ${l.y}px) rotate(${GIRO[c] + l.g}deg) scale(${l.s})`;
+    el.style.opacity = p < LUGAR.length ? '1' : '0';
+    el.style.setProperty('--sombra', String(Math.min(p, 3) * .14));
+    el.classList.toggle('topo', p === 0);
+    el.setAttribute('aria-hidden', p === 0 ? 'false' : 'true');
+  }
+  function arrumar(exceto) {
+    ordem.forEach((c, p) => { if (c !== exceto) colocar(c, p); });
+    contador.textContent = `${ordem[0] + 1} / ${N}`;
+  }
+  function distancia() { return pilha.clientWidth * .5 + cartas[ordem[0]].offsetWidth; }
+
+  function proxima(dir = 1) {
+    if (ocupado || !distribuida) return;
+    const c = ordem[0], el = cartas[c];
+    ordem.push(ordem.shift());
+    if (calmo) { arrumar(); return; }
+    ocupado = true;
+    el.classList.remove('topo', 'balanca');
+    el.style.transform = `translate(${dir * distancia()}px, -30px) rotate(${dir * 24}deg)`;
+    el.style.opacity = '0';
+    arrumar(c);
+    setTimeout(() => {
+      el.style.transition = 'none';
+      colocar(c, N - 1);
+      void el.offsetWidth;
+      el.style.transition = '';
+      ocupado = false;
+    }, 430);
+  }
+  function anterior() {
+    if (ocupado || !distribuida) return;
+    const c = ordem.pop();
+    ordem.unshift(c);
+    if (calmo) { arrumar(); return; }
+    ocupado = true;
+    const el = cartas[c];
+    el.style.transition = 'none';
+    el.style.zIndex = String(N + 1);
+    el.style.transform = `translate(${-distancia()}px, -30px) rotate(-24deg)`;
+    el.style.opacity = '0';
+    void el.offsetWidth;
+    el.style.transition = '';
+    arrumar();
+    setTimeout(() => { ocupado = false; }, 430);
+  }
+  function distribuir() {
+    if (distribuida) return;
+    distribuida = true;
+    if (calmo) { pilha.classList.add('pronta'); arrumar(); return; }
+    ordem.forEach((c) => {
+      const el = cartas[c];
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+      el.style.transform = `translate(0, -80px) rotate(${GIRO[c] * 3}deg) scale(1.08)`;
+    });
+    pilha.classList.add('pronta');
+    void pilha.offsetWidth;
+    ordem.slice().reverse().forEach((c, k) => {
+      cartas[c].style.transition = '';
+      cartas[c].style.transitionDelay = `${k * 120}ms`;
+    });
+    arrumar();
+    setTimeout(() => {
+      cartas.forEach((el) => { el.style.transitionDelay = ''; });
+      cartas[ordem[0]].classList.add('balanca');
+    }, N * 120 + 650);
+  }
+
+  pilha.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('.polaroid');
+    if (!el || !el.classList.contains('topo') || ocupado) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    arrasto = { el, id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), dx: 0, dy: 0, moveu: false, c: ordem[0] };
+    el.setPointerCapture(e.pointerId);
+  });
+  pilha.addEventListener('pointermove', (e) => {
+    const a = arrasto;
+    if (!a || e.pointerId !== a.id) return;
+    a.dx = e.clientX - a.x0;
+    a.dy = e.clientY - a.y0;
+    if (!a.moveu && Math.hypot(a.dx, a.dy) > 6) {
+      a.moveu = true;
+      a.el.classList.remove('balanca');
+      a.el.classList.add('arrastando');
+    }
+    if (a.moveu) a.el.style.transform = `translate(${a.dx}px, ${a.dy * .35}px) rotate(${GIRO[a.c] + a.dx * .06}deg)`;
+  });
+  function soltar(e) {
+    const a = arrasto;
+    if (!a || e.pointerId !== a.id) return;
+    arrasto = null;
+    a.el.classList.remove('arrastando');
+    if (!a.moveu) {
+      if (e.type === 'pointerup') proxima(1);
+      return;
+    }
+    const vel = Math.abs(a.dx) / Math.max(performance.now() - a.t0, 1);
+    if (Math.abs(a.dx) > 90 || (vel > .5 && Math.abs(a.dx) > 30)) proxima(a.dx < 0 ? -1 : 1);
+    else arrumar();
+  }
+  pilha.addEventListener('pointerup', soltar);
+  pilha.addEventListener('pointercancel', soltar);
+  pilha.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); proxima(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); anterior(); }
+  });
+  $('#proxima').addEventListener('click', () => proxima(1));
+  $('#anterior').addEventListener('click', anterior);
+
+  /* ── Barrinha de leitura do poema ── */
+  const poesia = $('#poesia');
+  const barra = $('#progresso');
+  let pedidoBarra = 0;
+  function atualizarBarra() {
+    pedidoBarra = 0;
+    const r = poesia.getBoundingClientRect(), vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * .55 - r.top) / r.height));
+    barra.style.transform = `scaleX(${p})`;
+    barra.classList.toggle('ativo', r.top < vh * .5 && r.bottom > vh * .45);
+  }
+  window.addEventListener('scroll', () => {
+    if (!pedidoBarra) pedidoBarra = requestAnimationFrame(atualizarBarra);
+  }, { passive: true });
+  atualizarBarra();
+})();
 </script>
 </body>
 </html>
